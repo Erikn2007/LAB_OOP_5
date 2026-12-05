@@ -2,7 +2,7 @@
 
 using namespace std;
 
-//Method overriding : in the first case, the inherited method is called, while in the second, the overriding method is called.
+//  Method overriding : in the first case, the inherited method is called, while in the second, the overriding method is called.
 class Base {
 public:
     void Show() {
