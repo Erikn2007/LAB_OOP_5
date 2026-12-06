@@ -22,6 +22,9 @@ public:
     }
 };
 
+// Функции для демонстрации работы с unique_ptr:
+// получение обычного указателя через get(),
+// передача владения и возвращение unique_ptr.
 void SP1(Base* base) {
     base->Show();
 }
@@ -35,7 +38,9 @@ unique_ptr<Base> SP3() {
     return base;
 }
 
-
+// Функции для демонстрации передачи shared_ptr по ссылке,
+// по значению и возвращения из функции.
+// use_count() показывает количество совместных владельцев объекта.
 void SP4(shared_ptr<Base> &base) {
     cout << base.use_count() << "\n";
     base->Show();
@@ -54,12 +59,13 @@ shared_ptr<Base> SP5(shared_ptr<Base> base) {
 int main()
 {
     setlocale(LC_ALL, "Russian");
-    //Experiments with unique_ptr - sole ownership
+    // Эксперименты с unique_ptr - единоличное владение
     {
         unique_ptr<Base> obj = make_unique<Base>();
     }
     cout << "Конец блока\n";
 
+    // Передача владения unique_ptr с помощью move().
     unique_ptr<Base> obj1 = make_unique<Base>();
     unique_ptr<Base> obj2 = move(obj1);
     if (obj1 == nullptr) {
@@ -69,6 +75,7 @@ int main()
 
     SP1(obj2.get());
 
+    // Передача unique_ptr в функцию с передачей владения.
     unique_ptr<Base> obj3 = make_unique<Base>();
     SP2(move(obj3));
 
@@ -76,7 +83,9 @@ int main()
 
 
 
-    //Expirements with shared_ptr - joint ownership
+    // Эксперименты с shared_ptr - совместное владение
+
+    // Проверка совместного владения объектом и изменения use_count().
     shared_ptr<Base> obj5 = make_shared<Base>();
     {
         shared_ptr<Base> obj6 = obj5; 
@@ -88,11 +97,13 @@ int main()
     }
     cout << obj5.use_count() << "\n";
 
+    // Сравнение передачи shared_ptr по ссылке и по значению.
     shared_ptr<Base> obj8 = make_shared<Base>();
     SP4(obj8);
     SP4_other(obj8);
     cout << obj8.use_count() << "\n";
 
+    // Возвращение shared_ptr из функции и проверка количества владельцев.
     shared_ptr<Base> ptr = make_shared<Base>();
     cout << ptr.use_count() << "\n";
     shared_ptr<Base> ptr_new = SP5(ptr);
@@ -104,6 +115,7 @@ int main()
     }
     cout << ptr.use_count() << "\n";
 
+    // Сравнение времени жизни обычного локального объекта и unique_ptr.
     cout << "Объект еще не создан\n";
     {
         Base obj9;

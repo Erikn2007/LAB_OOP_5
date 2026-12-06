@@ -2,11 +2,16 @@
 
 using namespace std;
 
-//  Method overriding : in the first case, the inherited method is called, while in the second, the overriding method is called.
+// ƒемонстраци€ перекрыти€ невиртуального метода.
+// ѕри обращении через Base* вызываетс€ метод базового класса,
+// а через Derived* - метод производного класса.
 class Base {
 public:
     void Show() {
         cout << "Show_Base()\n";
+    }
+    virtual ~Base() {
+        cout << "~Base()\n";
     }
 };
 
@@ -15,14 +20,20 @@ public:
     void Show() {
         cout << "Show_Derived()\n";
     }
+    ~Derived() override {
+        cout << "~Derived()\n";
+    }
 };
 
 int main()
 {
     Base* d1 = new Derived();
     d1->Show();
+    delete d1;
+
     Derived* d2 = new Derived();
     d2->Show();
+    delete d2;
 }
 
 

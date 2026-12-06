@@ -2,11 +2,16 @@
 
 using namespace std;
 
+// Демонстрация проверки принадлежности объекта классу
+// с помощью classname(), isA() и dynamic_cast.
 class Base {
 public:
+    // classname() возвращает название фактического класса объекта.
     virtual string classname() {
         return "Base";
     }
+    // isA() проверяет принадлежность объекта указанному классу,
+    // включая базовые классы.
     virtual bool isA(string classname) {
         return (classname == "Base");
     }
@@ -57,6 +62,7 @@ int main()
 {
     Base* d1 = new Derived1();
 
+    // Ручная проверка типа перед приведением с помощью static_cast.
     if (d1->isA("Derived1")) {
         Derived1* d1_sc = static_cast<Derived1*> (d1);
         d1_sc->Method1();
@@ -67,6 +73,8 @@ int main()
         d1_sc2->Method2();
     }
 
+    // Безопасное приведение типов с помощью dynamic_cast.
+    // При неудачном приведении указателя возвращается nullptr.
     Derived1* d1_dc = dynamic_cast<Derived1*> (d1);
     if (d1_dc != nullptr) {
         d1_dc->Method1();
