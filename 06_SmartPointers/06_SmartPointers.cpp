@@ -35,10 +35,21 @@ unique_ptr<Base> SP3() {
     return base;
 }
 
+
+void SP4(shared_ptr<Base> &base) {
+    cout << base.use_count() << "\n";
+    base->Show();
+}
+
+shared_ptr<Base> SP5(shared_ptr<Base> base) {
+    cout << base.use_count() << "\n";
+    return base;
+}
+
 int main()
 {
     setlocale(LC_ALL, "Russian");
-
+    //Experiments with unique_ptr - sole ownership
     {
         unique_ptr<Base> obj = make_unique<Base>();
     }
@@ -57,4 +68,33 @@ int main()
     SP2(move(obj3));
 
     unique_ptr<Base> obj4 = SP3();
+
+
+
+    //Expirements with shared_ptr - joint ownership
+    shared_ptr<Base> obj5 = make_shared<Base>();
+    {
+        shared_ptr<Base> obj6 = obj5; 
+        {
+            shared_ptr<Base> obj7 = obj6;
+            cout << obj7.use_count() << "\n";
+        }
+        cout << obj6.use_count() << "\n";
+    }
+    cout << obj5.use_count() << "\n";
+
+    shared_ptr<Base> obj8 = make_shared<Base>();
+    SP4(obj8);
+    cout << obj8.use_count() << "\n";
+
+    shared_ptr<Base> ptr = make_shared<Base>();
+    cout << ptr.use_count() << "\n";
+    shared_ptr<Base> ptr_new = SP5(ptr);
+    ptr->Show();
+    cout << ptr.use_count() << "\n";
+    {
+        shared_ptr<Base> ptr_new_new = ptr;
+        cout << ptr_new_new.use_count() << "\n";
+    }
+    cout << ptr.use_count() << "\n";
 }
