@@ -55,7 +55,7 @@ int main()
 {
     setlocale(LC_ALL, "Russian");
     //Experiments with unique_ptr - sole ownership
-    /*{
+    {
         unique_ptr<Base> obj = make_unique<Base>();
     }
     cout << "Конец блока\n";
@@ -72,12 +72,12 @@ int main()
     unique_ptr<Base> obj3 = make_unique<Base>();
     SP2(move(obj3));
 
-    unique_ptr<Base> obj4 = SP3();*/
+    unique_ptr<Base> obj4 = SP3();
 
 
 
     //Expirements with shared_ptr - joint ownership
-    /*shared_ptr<Base> obj5 = make_shared<Base>();
+    shared_ptr<Base> obj5 = make_shared<Base>();
     {
         shared_ptr<Base> obj6 = obj5; 
         {
@@ -86,14 +86,14 @@ int main()
         }
         cout << obj6.use_count() << "\n";
     }
-    cout << obj5.use_count() << "\n";*/
+    cout << obj5.use_count() << "\n";
 
     shared_ptr<Base> obj8 = make_shared<Base>();
     SP4(obj8);
     SP4_other(obj8);
     cout << obj8.use_count() << "\n";
 
-    /*shared_ptr<Base> ptr = make_shared<Base>();
+    shared_ptr<Base> ptr = make_shared<Base>();
     cout << ptr.use_count() << "\n";
     shared_ptr<Base> ptr_new = SP5(ptr);
     ptr->Show();
@@ -102,5 +102,19 @@ int main()
         shared_ptr<Base> ptr_new_new = ptr;
         cout << ptr_new_new.use_count() << "\n";
     }
-    cout << ptr.use_count() << "\n";*/
+    cout << ptr.use_count() << "\n";
+
+    cout << "Объект еще не создан\n";
+    {
+        Base obj9;
+        cout << "Объект создан\n";
+    }
+    cout << "Объект удален\n";
+
+    cout << "Объект еще не создан\n";
+    {
+        unique_ptr<Base> base = make_unique<Base>();
+        cout << "Объект создан\n";
+    }
+    cout << "Объект удален\n";
 }
