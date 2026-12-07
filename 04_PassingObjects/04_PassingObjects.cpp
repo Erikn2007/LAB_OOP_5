@@ -1,4 +1,4 @@
-#include <iostream>
+﻿#include <iostream>
 
 using namespace std;
 
@@ -67,6 +67,9 @@ void func2(Base* obj) {
     Desc* d = dynamic_cast<Desc*> (obj);
     if (d != nullptr) {
         d->OnlyDesc();
+    }
+    else {
+        cout << "Это не Desc\n";
     }
 }
 
