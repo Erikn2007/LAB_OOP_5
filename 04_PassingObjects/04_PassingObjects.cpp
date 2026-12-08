@@ -97,7 +97,7 @@ int main()
     Base* base2 = new Base(base1);
     Base* base3 = new Base(*base1);
 
-    func1(base1);
+    func1(*base1);
     func2(base1);
     func3(*base1);
 
@@ -109,7 +109,7 @@ int main()
     Desc* desc2 = new Desc(desc1);
     Desc* desc3 = new Desc(*desc1);
 
-    func1(desc1);
+    func1(*desc1);
     func2(desc1);
     func3(*desc1);
 
